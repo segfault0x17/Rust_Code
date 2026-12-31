@@ -24,5 +24,25 @@ fn main() {
 
     println!("\nWhen you loop through a vector without &, the values are moved out, 
 and you can no longer use the vector. But when you borrow the vector using &, 
-you can still use it later in your program.");
+you can still use it later in your program.\n");
+
+    let mut numbers = vec![10, 2, 34, 46, 15];
+    numbers.sort();
+    println!("Sorted vector: {:?}\n", numbers);
+
+    fruits.sort();
+    println!("Sorted fruits vector: {:?}\n", fruits);
+
+    numbers.reverse();
+    println!("Reverse the vector: {:?}\n", numbers);
+
+    println!("The vector is empty: {}\n", numbers.is_empty());
+
+    println!("The vector contains 99: {}\n", numbers.contains(&99));
+
+    println!("The vector has an item at position: {:?}\n", numbers.iter().position(|x| *x == 34));
+    // The result is Some(1), because "34" is at index 1. 
+
+    println!("largest item: {:?}", numbers.iter().max()); 
+    println!("smallest item: {:?}", numbers.iter().min());
 }
